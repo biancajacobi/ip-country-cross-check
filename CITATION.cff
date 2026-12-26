@@ -9,10 +9,8 @@ authors:
     given-names: Antje
   - family-names: Kellermann
     given-names: Stefan
-version: "1.0.0"
-license:
-  - CC-BY-4.0
-  - MIT
+version: "1.0.1"
+license: CC-BY-4.0
 keywords:
   - IP geolocation
   - registry data
