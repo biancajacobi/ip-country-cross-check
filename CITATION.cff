@@ -9,7 +9,7 @@ authors:
     given-names: Antje
   - family-names: Kellermann
     given-names: Stefan
-version: "1.0.1"
+version: "1.0.2"
 license: CC-BY-4.0
 keywords:
   - IP geolocation
@@ -28,4 +28,6 @@ preferred-citation:
       given-names: Antje
     - family-names: Kellermann
       given-names: Stefan
+  doi: 10.5281/zenodo.25659106
+  repository-code: "https://github.com/biancajacobi/ip-country-cross-check"
   year: 2026

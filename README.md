@@ -129,5 +129,5 @@ International licence (CC BY 4.0); `check_numbers.py` is licensed under the MIT 
 
 ## How to cite
 
-Please cite the paper and this repository; `CITATION.cff` holds the entry. The DOI of the archived
-snapshot is added there and in the paper once it has been issued.
+Please cite the paper and this repository; `CITATION.cff` holds the entry. 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25659106.svg)](https://doi.org/10.5281/zenodo.25659106)
