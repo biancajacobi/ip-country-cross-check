@@ -1,0 +1,52 @@
+group,variant,removed,databases,n,errors_alike,errors_line,n_disagree,dis_alike,dis_line
+anchors,all eight,,8,973,21,25,126,20,24
+probes,all eight,,8,7677,60,69,202,35,44
+schools,all eight,,8,2126,0,0,7,0,0
+anchors,without ipwho_is,ipwho_is,7,973,31,31,126,30,30
+probes,without ipwho_is,ipwho_is,7,7677,80,80,201,54,54
+schools,without ipwho_is,ipwho_is,7,2126,0,0,7,0,0
+anchors,without ipinfo,ipinfo,7,973,31,34,123,27,30
+probes,without ipinfo,ipinfo,7,7677,76,81,199,50,55
+schools,without ipinfo,ipinfo,7,2126,0,0,6,0,0
+anchors,without ip2location_lite,ip2location_lite,7,973,31,31,120,28,28
+probes,without ip2location_lite,ip2location_lite,7,7677,79,78,176,42,41
+schools,without ip2location_lite,ip2location_lite,7,2126,0,0,7,0,0
+anchors,without ip_api,ip_api,7,973,22,20,125,21,19
+probes,without ip_api,ip_api,7,7677,65,65,198,40,40
+schools,without ip_api,ip_api,7,2126,0,0,7,0,0
+anchors,without dbip_lite,dbip_lite,7,973,21,19,121,20,18
+probes,without dbip_lite,dbip_lite,7,7677,61,61,184,33,33
+schools,without dbip_lite,dbip_lite,7,2126,0,0,5,0,0
+anchors,without geojs,geojs,7,973,21,25,126,20,24
+probes,without geojs,geojs,7,7677,60,72,202,35,47
+schools,without geojs,geojs,7,2126,0,0,7,0,0
+anchors,without reallyfreegeoip,reallyfreegeoip,7,973,21,27,98,20,26
+probes,without reallyfreegeoip,reallyfreegeoip,7,7677,60,69,193,35,44
+schools,without reallyfreegeoip,reallyfreegeoip,7,2126,0,0,7,0,0
+anchors,without maxmind_geolite2,maxmind_geolite2,7,973,21,25,126,20,24
+probes,without maxmind_geolite2,maxmind_geolite2,7,7677,61,69,193,36,44
+schools,without maxmind_geolite2,maxmind_geolite2,7,2126,0,0,6,0,0
+anchors,cumulative best-first 2,"ipwho_is, ipinfo",6,973,39,39,122,34,34
+probes,cumulative best-first 2,"ipwho_is, ipinfo",6,7677,99,99,182,60,60
+schools,cumulative best-first 2,"ipwho_is, ipinfo",6,2126,0,0,5,0,0
+anchors,cumulative best-first 3,"ipwho_is, ipinfo, ip2location_lite",5,973,50,46,98,25,21
+probes,cumulative best-first 3,"ipwho_is, ipinfo, ip2location_lite",5,7677,101,99,140,34,32
+schools,cumulative best-first 3,"ipwho_is, ipinfo, ip2location_lite",5,2126,0,0,5,0,0
+anchors,cumulative best-first 4,"ipwho_is, ipinfo, ip2location_lite, ip_api",4,973,62,56,97,37,31
+probes,cumulative best-first 4,"ipwho_is, ipinfo, ip2location_lite, ip_api",4,7677,142,144,134,74,76
+schools,cumulative best-first 4,"ipwho_is, ipinfo, ip2location_lite, ip_api",4,2126,2,0,5,2,0
+anchors,cumulative best-first 5,"ipwho_is, ipinfo, ip2location_lite, ip_api, dbip_lite",3,973,81,81,59,27,27
+probes,cumulative best-first 5,"ipwho_is, ipinfo, ip2location_lite, ip_api, dbip_lite",3,7677,137,135,44,12,10
+schools,cumulative best-first 5,"ipwho_is, ipinfo, ip2location_lite, ip_api, dbip_lite",3,2126,2,2,1,0,0
+anchors,cumulative worst-first 2,"maxmind_geolite2, reallyfreegeoip",6,973,21,27,98,20,26
+probes,cumulative worst-first 2,"maxmind_geolite2, reallyfreegeoip",6,7677,61,69,181,36,44
+schools,cumulative worst-first 2,"maxmind_geolite2, reallyfreegeoip",6,2126,0,0,6,0,0
+anchors,cumulative worst-first 3,"maxmind_geolite2, reallyfreegeoip, geojs",5,973,20,19,67,19,18
+probes,cumulative worst-first 3,"maxmind_geolite2, reallyfreegeoip, geojs",5,7677,61,61,147,36,36
+schools,cumulative worst-first 3,"maxmind_geolite2, reallyfreegeoip, geojs",5,2126,0,0,4,0,0
+anchors,cumulative worst-first 4,"maxmind_geolite2, reallyfreegeoip, geojs, dbip_lite",4,973,11,12,59,10,11
+probes,cumulative worst-first 4,"maxmind_geolite2, reallyfreegeoip, geojs, dbip_lite",4,7677,63,58,121,34,29
+schools,cumulative worst-first 4,"maxmind_geolite2, reallyfreegeoip, geojs, dbip_lite",4,2126,0,1,2,0,1
+anchors,cumulative worst-first 5,"maxmind_geolite2, reallyfreegeoip, geojs, dbip_lite, ip_api",3,973,9,8,35,8,7
+probes,cumulative worst-first 5,"maxmind_geolite2, reallyfreegeoip, geojs, dbip_lite, ip_api",3,7677,57,56,81,27,26
+schools,cumulative worst-first 5,"maxmind_geolite2, reallyfreegeoip, geojs, dbip_lite, ip_api",3,2126,1,1,2,1,1

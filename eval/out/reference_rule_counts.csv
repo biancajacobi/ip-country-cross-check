@@ -1,0 +1,7 @@
+dataset,dump,n,auto_geoip,dispute,no_country,coord_outside,not_connected,address_differs,recoded,keep
+anchors,20260603,1077,0,24,0,0,75,8,4,973
+probes,20260606,500,116,4,0,0,1,0,0,382
+probes_holdout,20260731,400,107,2,0,0,1,0,0,292
+probes_mobile_ext,20260731,183,7,0,0,0,3,0,0,173
+probes_pool,20260819,8896,1993,0,1,2,83,0,4,6839
+giga,,2127,0,0,0,1,0,0,0,2126

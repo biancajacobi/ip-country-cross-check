@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use these tables, please cite the paper and this repository."
+type: dataset
+title: "Does Agreement Confirm the Country? Result tables for a manuscript for ForensicX 2027"
+authors:
+  - family-names: Jacobi
+    given-names: Bianca
+  - family-names: Raab-Düsterhöft
+    given-names: Antje
+  - family-names: Kellermann
+    given-names: Stefan
+version: "1.0.0"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - IP geolocation
+  - registry data
+  - RDAP
+  - e-evidence
+  - digital forensics
+preferred-citation:
+  type: unpublished
+  notes: "Manuscript for submission to ForensicX 2027."
+  title: "Does Agreement Confirm the Country? Cross-Checking Address Registry and Geolocation Databases"
+  authors:
+    - family-names: Jacobi
+      given-names: Bianca
+    - family-names: Raab-Düsterhöft
+      given-names: Antje
+    - family-names: Kellermann
+      given-names: Stefan
+  year: 2026

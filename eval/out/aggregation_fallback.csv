@@ -1,0 +1,4 @@
+group,n,errors,error_pct,fallback,fallback_pct,fallback_errors,ties,ties_pct,r_core_km
+probes,7677,60,0.7816,107,1.3938,2,0,0.0,50.0
+anchors,973,21,2.1583,20,2.0555,5,0,0.0,50.0
+schools,2126,0,0.0,47,2.2107,0,0,0.0,50.0

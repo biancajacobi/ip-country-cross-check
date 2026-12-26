@@ -1,0 +1,94 @@
+group,section,peeringdb,asdb,item,count,of,pct
+probes,class,,,access,3456,7677,45.0176
+probes,class,,,hosting,254,7677,3.3086
+probes,class,,,mixed,3967,7677,51.6738
+probes,cross,access,edu,access x edu,4,3967,0.1008
+probes,cross,access,hosting,access x hosting,4,3967,0.1008
+probes,cross,access,isp+hosting,access x isp+hosting,102,3967,2.5712
+probes,cross,access,other,access x other,84,3967,2.1175
+probes,cross,access,unknown,access x unknown,10,3967,0.2521
+probes,cross,content,edu,content x edu,4,3967,0.1008
+probes,cross,content,isp,content x isp,69,3967,1.7393
+probes,cross,content,other,content x other,105,3967,2.6468
+probes,cross,content,unknown,content x unknown,1,3967,0.0252
+probes,cross,edu,edu,edu x edu,110,3967,2.7729
+probes,cross,edu,hosting,edu x hosting,5,3967,0.126
+probes,cross,edu,isp,edu x isp,83,3967,2.0923
+probes,cross,edu,isp+hosting,edu x isp+hosting,4,3967,0.1008
+probes,cross,edu,other,edu x other,27,3967,0.6806
+probes,cross,edu,unknown,edu x unknown,12,3967,0.3025
+probes,cross,nsp,edu,nsp x edu,8,3967,0.2017
+probes,cross,nsp,hosting,nsp x hosting,22,3967,0.5546
+probes,cross,nsp,isp,nsp x isp,1752,3967,44.1644
+probes,cross,nsp,isp+hosting,nsp x isp+hosting,50,3967,1.2604
+probes,cross,nsp,other,nsp x other,47,3967,1.1848
+probes,cross,nsp,unknown,nsp x unknown,15,3967,0.3781
+probes,cross,org,edu,org x edu,9,3967,0.2269
+probes,cross,org,hosting,org x hosting,52,3967,1.3108
+probes,cross,org,isp,org x isp,121,3967,3.0502
+probes,cross,org,isp+hosting,org x isp+hosting,32,3967,0.8067
+probes,cross,org,other,org x other,94,3967,2.3695
+probes,cross,org,unknown,org x unknown,1,3967,0.0252
+probes,cross,unknown,edu,unknown x edu,69,3967,1.7393
+probes,cross,unknown,hosting,unknown x hosting,69,3967,1.7393
+probes,cross,unknown,isp,unknown x isp,691,3967,17.4187
+probes,cross,unknown,isp+hosting,unknown x isp+hosting,87,3967,2.1931
+probes,cross,unknown,other,unknown x other,211,3967,5.3189
+probes,cross,unknown,unknown,unknown x unknown,13,3967,0.3277
+probes,peeringdb,nsp,,nsp,1894,3967,47.7439
+probes,peeringdb,unknown,,unknown,1140,3967,28.7371
+probes,peeringdb,org,,org,309,3967,7.7893
+probes,peeringdb,edu,,edu,241,3967,6.0751
+probes,peeringdb,access,,access,204,3967,5.1424
+probes,peeringdb,content,,content,179,3967,4.5122
+probes,asdb,,isp,isp,2716,3967,68.4648
+probes,asdb,,other,other,568,3967,14.3181
+probes,asdb,,isp+hosting,isp+hosting,275,3967,6.9322
+probes,asdb,,edu,edu,204,3967,5.1424
+probes,asdb,,hosting,hosting,152,3967,3.8316
+probes,asdb,,unknown,unknown,52,3967,1.3108
+anchors,class,,,access,126,973,12.9496
+anchors,class,,,hosting,105,973,10.7914
+anchors,class,,,mixed,742,973,76.259
+anchors,cross,access,edu,access x edu,1,742,0.1348
+anchors,cross,access,hosting,access x hosting,1,742,0.1348
+anchors,cross,access,isp+hosting,access x isp+hosting,11,742,1.4825
+anchors,cross,access,other,access x other,11,742,1.4825
+anchors,cross,access,unknown,access x unknown,5,742,0.6739
+anchors,cross,content,isp,content x isp,67,742,9.0296
+anchors,cross,content,other,content x other,27,742,3.6388
+anchors,cross,edu,edu,edu x edu,33,742,4.4474
+anchors,cross,edu,isp,edu x isp,22,742,2.965
+anchors,cross,edu,isp+hosting,edu x isp+hosting,3,742,0.4043
+anchors,cross,edu,other,edu x other,11,742,1.4825
+anchors,cross,edu,unknown,edu x unknown,3,742,0.4043
+anchors,cross,nsp,edu,nsp x edu,1,742,0.1348
+anchors,cross,nsp,hosting,nsp x hosting,3,742,0.4043
+anchors,cross,nsp,isp,nsp x isp,217,742,29.2453
+anchors,cross,nsp,isp+hosting,nsp x isp+hosting,24,742,3.2345
+anchors,cross,nsp,other,nsp x other,23,742,3.0997
+anchors,cross,nsp,unknown,nsp x unknown,4,742,0.5391
+anchors,cross,org,edu,org x edu,8,742,1.0782
+anchors,cross,org,hosting,org x hosting,5,742,0.6739
+anchors,cross,org,isp,org x isp,38,742,5.1213
+anchors,cross,org,isp+hosting,org x isp+hosting,11,742,1.4825
+anchors,cross,org,other,org x other,54,742,7.2776
+anchors,cross,org,unknown,org x unknown,2,742,0.2695
+anchors,cross,unknown,edu,unknown x edu,9,742,1.2129
+anchors,cross,unknown,hosting,unknown x hosting,13,742,1.752
+anchors,cross,unknown,isp,unknown x isp,63,742,8.4906
+anchors,cross,unknown,isp+hosting,unknown x isp+hosting,17,742,2.2911
+anchors,cross,unknown,other,unknown x other,52,742,7.0081
+anchors,cross,unknown,unknown,unknown x unknown,3,742,0.4043
+anchors,peeringdb,nsp,,nsp,272,742,36.6577
+anchors,peeringdb,unknown,,unknown,157,742,21.159
+anchors,peeringdb,org,,org,118,742,15.903
+anchors,peeringdb,content,,content,94,742,12.6685
+anchors,peeringdb,edu,,edu,72,742,9.7035
+anchors,peeringdb,access,,access,29,742,3.9084
+anchors,asdb,,isp,isp,407,742,54.8518
+anchors,asdb,,other,other,178,742,23.9892
+anchors,asdb,,isp+hosting,isp+hosting,66,742,8.8949
+anchors,asdb,,edu,edu,52,742,7.0081
+anchors,asdb,,hosting,hosting,22,742,2.965
+anchors,asdb,,unknown,unknown,17,742,2.2911
