@@ -7,7 +7,7 @@ figures of Section 3: the weights of the aggregation and the folds they were fit
 time between the last school measurement and the database look-up.
 
 ```
-python check_numbers.py        # 304 of 304 numbers match the tables.
+python check_numbers.py        # 325 of 325 numbers match the tables.
 ```
 
 `notebook/numbers_by_section.ipynb` shows the same numbers as tables, section by section of the paper,
@@ -47,6 +47,13 @@ was added after the first results had been seen. Counts per rule line and sample
 `eval/out/reference_rule_counts.csv` (that table counts devices per sample; a few devices share an address, and an address that occurs in
 more than one sample counts once in the pooled group).
 
+The largest probe sample (`probes_pool`) was drawn without devices that carried the dispute tag on
+that day, and only from devices whose address had been stable for 30 days and was not shared with
+another device. Its row in `reference_rule_counts.csv` counts the devices after this preselection,
+so its column `dispute` is 0. A device whose host confirmed the location after a dispute
+(`system-geoloc-resolved`) is kept by the rule; `eval/out/resolved_tag.csv` counts these devices
+and the errors of the sources on them.
+
 ## Terms used in the tables
 
 - **State** (`coding = state`; the paper says *country*): the State a legal instrument would be addressed to. A territory
@@ -82,12 +89,15 @@ more than one sample counts once in the pooled group).
 | `aggregation_fallback.csv` | aggregation as reported: addresses without a coordinate within 50 km, ties | Section 3 |
 | `third_group.csv` | network types by PeeringDB and ASdb; composition of the group *other or unclear* | Sections 3 and 4 |
 | `listed_devices.csv` | flagged devices: how many databases contradict the reference; errors of each database on flagged and other devices | Section 4 |
+| `anchor_latency_sources.csv` | anchors only: the errors of each source checked against round-trip times that the anchors measure among each other (RIPE Atlas mesh measurements around 4 June 2026). For each source: errors for which the country named by the source is physically excluded, for which the reference country is excluded, and undecided ones; once with 100 km per ms (fibre) and once with 150 km per ms (vacuum). The check can exclude a country, it cannot confirm one. Not a table of the paper | Section 8 (four numbers); notebook, Section 4 |
+| `resolved_tag.csv` | devices whose host confirmed the location after a dispute (tag `system-geoloc-resolved`), which the reference rule keeps: how many there are, how many are also flagged devices, and the errors of each source on them and without them | Section 8 |
 | `pairwise_errors.csv` | each pair of databases: joint errors, observed against expected under independence, same wrong State | Sections 5 and 6 |
 | `pair_distance.csv` | each pair of databases: distance between the coordinates, same place name, same State; joint errors that the whois record or the delegation file shares, and those on flagged devices | Sections 3 and 5 |
-| `disputed_majority.csv` | addresses on which the databases disagree: is the majority right, and does it follow the registry | Section 5 |
+| `disputed_majority.csv` | addresses on which the databases disagree (item `disputed`; this is not the RIPE Atlas dispute tag of the reference rule): is the majority right, and does it follow the registry | Section 5 |
 | `aggregation_thin.csv` | aggregation and line vote with databases left out | Section 7 |
-| `ipv6_country.csv` | not used in the paper: the delegation file and the three offline databases looked up for the IPv6 and the IPv4 address of the same devices (2,174 probes, 894 anchors); share of right countries per address family, paired difference with interval, also split by whether both addresses are announced by the same network | notebook, last section |
-| `source_choice.csv` | every subset of one to eight databases: errors under agreement, with and without the registry levels (`subsets`); the offline sources step by step, with majority, aggregation, delegation file and whois (`path`) | Table 6, Section 7 |
+| `cross_check_confusion.csv` | the cross-check of each database, the line vote and the aggregation with each registry level as a four-field table (source wrong or right, registry level disagrees or agrees), with sensitivity, specificity, positive and negative predictive value and 95 % Wilson intervals; derived from the counts in `three_groups.csv` (section `source`). Not a table of the paper; Section 6 quotes the four measures for the aggregation | Section 6; notebook, Section 6 |
+| `ipv6_country.csv` | the delegation file and the three offline databases looked up for the IPv6 and the IPv4 address of the same devices (2,174 probes, 894 anchors); share of right countries per address family, paired difference with interval, also split by whether both addresses are announced by the same network | Section 8 (two numbers); notebook, last section |
+| `source_choice.csv` | every subset of one to eight databases: errors under agreement, with and without the registry levels (`subsets`); the three offline databases alone and combined, with majority, aggregation, delegation file and whois (`path`) | Table 6, Section 7 |
 
 ## Code
 

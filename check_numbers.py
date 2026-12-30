@@ -186,7 +186,7 @@ for g in ("probes", "anchors", "schools"):
 for g, fb, pct_ in (("probes", 107, 1.4), ("anchors", 20, 2.1), ("schools", 47, 2.2)):
     add(f"Sec. 3: no coordinate within 50 km, {g}", fb, lambda g=g: get("aggregation_fallback.csv", "fallback", group=g))
     add("the same, share", pct_, lambda g=g: get("aggregation_fallback.csv", "fallback_pct", group=g))
-add("Sec. 3 / Sec. 4: flagged probes", 39, lambda: T("listed_in_group", section="base", item="addresses", group="probes"))
+add("Abstract / Sec. 3 / Sec. 4 / Sec. 9: flagged probes", 39, lambda: T("listed_in_group", section="base", item="addresses", group="probes"))
 add("Sec. 3: flagged anchors", 7, lambda: T("listed_in_group", section="base", item="addresses", group="anchors"))
 
 # ---------------------------------------------------------------- Section 4
@@ -336,6 +336,14 @@ add("Sec. 6: aggregation where whois agrees", 0.58, lambda: src("agree_error_pct
 add("Sec. 6: aggregation where whois disagrees", 8.1, lambda: src("flag_error_pct", "aggregation"))
 add("the same, errors", 17, lambda: src("flag_errors", "aggregation"))
 add("the same, addresses", 209, lambda: src("flag_n", "aggregation"))
+add("Sec. 6: aggregation, negative predictive value where whois agrees", 99.4,
+    lambda: get("cross_check_confusion.csv", "npv_pct", group="probes", variant_ref="all", registry="whois", item="aggregation"))
+add("Sec. 6: aggregation right, whois disagrees", 192, lambda: src("flag_n", "aggregation") - src("flag_errors", "aggregation"))
+add("the same, addresses for which the aggregation is right", 7617, lambda: src("answers", "aggregation") - src("errors", "aggregation"))
+add("the same, share", 2.5,
+    lambda: 100 * (src("flag_n", "aggregation") - src("flag_errors", "aggregation")) / (src("answers", "aggregation") - src("errors", "aggregation")))
+add("Sec. 6: aggregation, specificity of a disagreement with whois", 97.5,
+    lambda: get("cross_check_confusion.csv", "specificity_pct", group="probes", variant_ref="all", registry="whois", item="aggregation"))
 add("Sec. 6: aggregation, risk ratio", 14.1, lambda: src("risk_ratio", "aggregation"))
 add("Sec. 6: anchors, whois disagrees among the errors of the aggregation", 4, lambda: src("flag_errors", "aggregation", "anchors"))
 add("Sec. 6 / Sec. 7: anchors, errors of the aggregation", 21, lambda: src("errors", "aggregation", "anchors"))
@@ -403,6 +411,43 @@ add("Sec. 8: reallyfreegeoip.org missing, largest share (schools)", 11.2, lambda
 add("Sec. 9: database and whois agree, lowest share of addresses", 97, lambda: min(over(lambda d: 100 * src("agree_n", d) / src("answers", d))))
 add("the same, highest", 97, lambda: max(over(lambda d: 100 * src("agree_n", d) / src("answers", d))))
 add("Sec. 9: all sources agree, one wrong address in", 400, lambda: round(100 / agr("error_pct", "all agree"), -2))
+
+
+# ---------------------------------------------------------------- Section 8: IPv6 on the same devices
+def v6(col, item, group="probes", part="hit_rate", subset="all"):
+    return get("ipv6_country.csv", col, group=group, part=part, subset=subset, item=item)
+
+
+add("Sec. 8: probes with an IPv6 address evaluated", 2174, lambda: v6("n", "evaluated", part="counts", subset=""))
+add("Sec. 8: anchors with an IPv6 address evaluated", 894, lambda: v6("n", "evaluated", group="anchors", part="counts", subset=""))
+add("Sec. 8: majority of the three offline databases, IPv6, probes", 98.1, lambda: v6("v6_hit_pct", "vote3"))
+add("the same, IPv4", 98.6, lambda: v6("v4_hit_pct", "vote3"))
+add("Sec. 8: MaxMind on anchors, IPv6 below IPv4, percentage points", 4.4, lambda: -v6("delta_pp", "maxmind", group="anchors"))
+
+
+# ---------------------------------------------------------------- Section 8: round-trip times on anchors
+def lat(col, item, speed="fibre"):
+    return get("anchor_latency_sources.csv", col, speed=speed, item=item)
+
+
+add("Sec. 8: anchors with mesh measurements", 958, lambda: lat("measurable", "all anchors"))
+add("Sec. 8: among them, reference country excluded", 1, lambda: lat("reference_excluded", "all anchors"))
+add("Sec. 8: measurable errors of the aggregation on anchors", 20, lambda: lat("measurable", "aggregation"))
+add("the same, country named by the aggregation excluded", 13, lambda: lat("source_excluded", "aggregation"))
+add("the same, reference country excluded", 1, lambda: lat("reference_excluded", "aggregation"))
+
+
+# ---------------------------------------------------------------- Section 8: location confirmed by the host after a dispute
+def res(item, group="probes"):
+    return get("resolved_tag.csv", "count", group=group, section="devices", item=item)
+
+
+add("Sec. 8: probes whose host confirmed the location after a dispute", 8, lambda: res("tagged"))
+add("the same, anchors", 7, lambda: res("tagged", "anchors"))
+add("Sec. 8: among these probes, at least one database names another country", 3, lambda: res("tagged_any_database_wrong"))
+add("the same, anchors", 1, lambda: res("tagged_any_database_wrong", "anchors"))
+add("Sec. 8: errors on which all sources agree, among these probes", 0, lambda: res("tagged_full_agreement_wrong"))
+add("the same, anchors", 0, lambda: res("tagged_full_agreement_wrong", "anchors"))
 
 
 def decimals(x):
